@@ -1,15 +1,57 @@
-/* Light theme only. */
+/* Light theme (default). The dark theme is set by data-theme="dark" on <html>. */
 :root {
   color-scheme: light;
   --bg: #f5f6f8;
   --card: #ffffff;
+  --surface: #ffffff;
   --text: #1c2430;
   --muted: #667085;
   --border: #dde1e7;
   --accent: #0f766e;
   --accent-soft: #e6f4f2;
   --danger: #b42318;
+  --danger-soft: #fef3f2;
+  --warn-bg: #fffaeb;
+  --warn-border: #fedf89;
+  --warn-text: #93370d;
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
   --radius: 12px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1419;
+  --card: #182029;
+  --surface: #202a35;
+  --text: #e6e9ee;
+  --muted: #98a2b3;
+  --border: #2f3b48;
+  --accent: #2dd4bf;
+  --accent-soft: #123331;
+  --danger: #f97066;
+  --danger-soft: #3a1d1b;
+  --warn-bg: #3a2a0c;
+  --warn-border: #7a5413;
+  --warn-text: #fdd38a;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-toggle {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
 }
 
 * {
@@ -102,7 +144,7 @@ select {
   padding: 9px 11px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
 }
 
 input:focus,
@@ -143,7 +185,7 @@ select {
   align-items: center;
   border: 1px solid var(--border);
   border-radius: 8px;
-  background: #fff;
+  background: var(--surface);
   padding-left: 10px;
   min-width: 110px;
   flex: 1;
@@ -189,7 +231,7 @@ button:disabled {
 .secondary {
   padding: 8px 12px;
   border-color: var(--border);
-  background: #fff;
+  background: var(--surface);
   font-weight: 500;
 }
 
@@ -217,7 +259,7 @@ button:disabled {
 
 .icon:hover:not(:disabled) {
   color: var(--danger);
-  background: #fef3f2;
+  background: var(--danger-soft);
 }
 
 .toggle {
@@ -235,9 +277,9 @@ button:disabled {
 }
 
 .toggle button.active {
-  background: #fff;
+  background: var(--surface);
   color: var(--text);
-  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.12);
+  box-shadow: var(--shadow);
 }
 
 .chips {
@@ -251,7 +293,7 @@ button:disabled {
   padding: 6px 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   font-size: 14px;
 }
 
@@ -343,11 +385,11 @@ button:disabled {
 .note {
   margin: 12px 0 0;
   padding: 10px 12px;
-  background: #fffaeb;
-  border: 1px solid #fedf89;
+  background: var(--warn-bg);
+  border: 1px solid var(--warn-border);
   border-radius: 8px;
   font-size: 13px;
-  color: #93370d;
+  color: var(--warn-text);
 }
 
 .shares {

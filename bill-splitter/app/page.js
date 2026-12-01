@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { computeSplit, formatMoney } from "./split";
+import ThemeToggle from "./ThemeToggle";
 
 const TIP_PRESETS = ["0", "15", "18", "20"];
 
@@ -80,9 +81,12 @@ export default function Home() {
     <main className="container">
       <header className="header">
         <h1>Bill Splitter</h1>
-        <button className="link" onClick={reset}>
-          Start over
-        </button>
+        <div className="header-actions">
+          <ThemeToggle />
+          <button className="link" onClick={reset}>
+            Start over
+          </button>
+        </div>
       </header>
 
       <div className="grid">
