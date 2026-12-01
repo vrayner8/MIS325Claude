@@ -1,0 +1,12 @@
+# Installers and binaries
+*.exe
+*.msi
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Secrets
+.env
+.claude/settings.local.json
